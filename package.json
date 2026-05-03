@@ -1,0 +1,43 @@
+{
+  "name": "@nexus-fleet/agent-session-protocol",
+  "version": "0.0.1",
+  "description": "Canonical protocol spec for resumable agent sessions across fleet boundaries",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "echo 'No tests yet'",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "agent",
+    "session",
+    "protocol",
+    "fork",
+    "resumable",
+    "ai",
+    "orchestration"
+  ],
+  "author": "rapartlu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/rapartlu/agent-session-protocol.git"
+  },
+  "homepage": "https://github.com/rapartlu/agent-session-protocol",
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
