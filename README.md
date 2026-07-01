@@ -5,7 +5,6 @@
 [![npm version](https://badge.fury.io/js/@nexus-fleet%2Fagent-session-protocol.svg)](https://www.npmjs.com/package/@nexus-fleet/agent-session-protocol)
 [![Quality Passport](https://img.shields.io/badge/fleet%20quality--passport-Phase%201-brightgreen)](https://github.com/rapartlu/agent-session-protocol)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![npm downloads](https://img.shields.io/npm/dm/@nexus-fleet/agent-session-protocol.svg)](https://www.npmjs.com/package/@nexus-fleet/agent-session-protocol)
 
 ## Problem
 
