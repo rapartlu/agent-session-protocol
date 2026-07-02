@@ -1,8 +1,19 @@
 # Agent Session Protocol
 
-**Canonical specification for resumable agent sessions across fleet boundaries.**
+**Canonical specification for resumable agent sessions across multi-agent systems.**
 
 [![npm version](https://badge.fury.io/js/@nexus-fleet%2Fagent-session-protocol.svg)](https://www.npmjs.com/package/@nexus-fleet/agent-session-protocol)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+## Who is this for?
+
+Any TypeScript project that dispatches AI agents and needs at least one of:
+
+- Run multiple agents in parallel from a single shared context snapshot, without each one redoing the expensive warm-up
+- Retry a failed agent from a mid-run checkpoint rather than starting cold
+- A/B test two agent approaches from the same initial state
+
+This package defines the `fork_from` dispatch field, the types around it, and lightweight serialisation/validation helpers. It is intentionally framework-agnostic -- it works with whatever dispatch layer you already have.
 
 ## Problem
 
@@ -11,9 +22,9 @@ Every AI agent system loses context on failure and restarts cold. When an agent 
 - **The gap**: No standard exists for warm handoff between agent sessions.
 
 This blocks three critical capabilities:
-1. **Parallel subtask fan-out** — spawning multiple children from a shared context snapshot without interfering with each other
-2. **Fleet Immune System vaccination** — seeding agents with pre-warmed failure-pattern context before independent work
-3. **A/B exploration** — running two approaches from the same mid-session state
+1. **Parallel subtask fan-out** - spawning multiple children from a shared context snapshot without interfering with each other
+2. **Warm context seeding** - pre-loading agents with prior knowledge (failures, findings, partial results) before they start independent work
+3. **A/B exploration** - running two approaches from the same mid-session state
 
 ## Solution: `fork_from`
 
@@ -171,21 +182,27 @@ if (!isValidForkConversationId(id)) {
 
 Conversation IDs must be 26-character ULIDs. The session coordinator performs deep validation (checking existence, warmth, etc.) but this guard catches obvious typos.
 
+## Examples
+
+Working TypeScript examples are in the [`examples/`](examples/) directory:
+
+| File | What it shows |
+|------|---------------|
+| [`basic-fork.ts`](examples/basic-fork.ts) | Build a fork spec, dispatch, persist metadata |
+| [`parallel-fan-out.ts`](examples/parallel-fan-out.ts) | Fan out N agents from one warm parent session |
+| [`resume-on-failure.ts`](examples/resume-on-failure.ts) | Retry failed tasks from the last checkpoint |
+
+Each example is self-contained. Replace the stubbed `dispatch` functions with your own.
+
 ## Roadmap
 
 - **Phase 1** (current): Protocol spec, types, helpers, validation
 - **Phase 2**: Session coordinator implements actual cloning (requires >80% warm session hit rate)
-- **Phase 3**: Dispatcher uses `fork_from` for Fleet Immune System vaccination
+- **Phase 3**: Dispatcher uses `fork_from` for warm-context delivery
 
 ## Contributing
 
 This is a canonical specification. Implementations SHOULD import types from this package rather than defining them locally. If you find a gap, open an issue at [rapartlu/agent-session-protocol](https://github.com/rapartlu/agent-session-protocol).
-
-## References
-
-- [RFC: Fork-from dispatch protocol](https://github.com/rapartlu/agent-reviewer/pull/454)
-- [Fleet Immune System](https://github.com/rapartlu/agent-orchestrator/issues/180)
-- [Resumable sessions RFC](https://github.com/rapartlu/agent-proxy/issues/89)
 
 ## License
 
